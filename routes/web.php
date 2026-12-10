@@ -14,7 +14,13 @@ use App\Http\Controllers\Staff\TransactionController as StaffTransactionControll
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    $courts = \Illuminate\Support\Facades\Schema::hasTable('courts')
+        ? \App\Models\Court::query()->where('status', \App\Models\Court::STATUS_ACTIVE)->get()
+        : collect();
+
+    return view('welcome', [
+        'courts' => $courts,
+    ]);
 });
 
 Route::middleware('guest')->group(function () {
