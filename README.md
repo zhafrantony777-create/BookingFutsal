@@ -18,7 +18,7 @@
 
 ---
 
-## Langkah Instalasi
+## Langkah Instalasi & Seeding Database
 
 Pastikan komputer/server Anda telah terpasang **PHP 8.4+**, **Composer**, **Node.js & npm**, serta **MySQL**.
 
@@ -43,7 +43,7 @@ Pastikan komputer/server Anda telah terpasang **PHP 8.4+**, **Composer**, **Node
    cp .env.example .env
    php artisan key:generate
    ```
-   Sesuaikan konfigurasi database MySQL pada file `.env`:
+   Sesuaikan konfigurasi database MySQL serta kredensial demo staf pada file `.env`:
    ```env
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
@@ -51,20 +51,24 @@ Pastikan komputer/server Anda telah terpasang **PHP 8.4+**, **Composer**, **Node
    DB_DATABASE=booking_futsal
    DB_USERNAME=root
    DB_PASSWORD=
-   ```
 
-5. **Jalankan Migrasi Database:**
+   # Konfigurasi Akun Demo Admin & Kasir
+   ADMIN_USERNAME="admin"
+   ADMIN_PASSWORD="admin123"
+   CASHIER_USERNAME="kasir"
+   CASHIER_PASSWORD="kasir123"
+   ```
+   *(Catatan: Rekening bank transfer merupakan data master dinamis yang dikelola langsung oleh Admin atau Kasir melalui aplikasi sehingga tidak memerlukan seeder atau konfigurasi `.env` khusus).*
+
+5. **Jalankan Migrasi dan Seeder:**
+   Untuk membangun database dari kosong beserta data awal (pengaturan aplikasi, data Lapangan A & B, serta akun Admin & Kasir), jalankan:
    ```bash
-   php artisan migrate
+   php artisan migrate --seed
    ```
 
 6. **Jalankan Server Pengembangan:**
    ```bash
    php artisan serve
-   ```
-   Atau jalankan server penuh (Vite / Node middleware):
-   ```bash
-   npm run dev
    ```
 
 ---
@@ -77,7 +81,10 @@ Berikut adalah contoh akun demo untuk masing-masing role:
 - **Username:** `Jamal`
 - **Password:** `12345678`
 
-### 2. Admin & kasir
-- **Username:** `admin`
-- **Password:** `admin123`
+### 2. Admin
+- **Username:** `admin` (atau sesuai `ADMIN_USERNAME` di `.env`)
+- **Password:** `admin123` (atau sesuai `ADMIN_PASSWORD` di `.env`)
 
+### 3. Kasir (Cashier)
+- **Username:** `kasir` (atau sesuai `CASHIER_USERNAME` di `.env`)
+- **Password:** `kasir123` (atau sesuai `CASHIER_PASSWORD` di `.env`)
